@@ -1,0 +1,51 @@
+HOMEWORK_MAX = 800.0
+QUIZZES_MAX = 400.0
+MIDTERM_MAX = 150.0
+FINAL_MAX = 200.0
+
+student_status = input()
+
+if student_status not in ("UG", "G", "DL"):
+    print("Error: student status must be UG, G or DL")
+else: 
+    homework_points, quiz_points, midterm_exam_score, final_exam_score = map(float, input().split())
+
+    homework = homework_points / HOMEWORK_MAX * 100
+    quizzes = quiz_points / QUIZZES_MAX * 100
+    midterm = midterm_exam_score / MIDTERM_MAX * 100
+    final = final_exam_score / FINAL_MAX * 100
+
+    grades = [homework, quizzes, midterm, final]
+
+    for i in range(len(grades)):
+        if grades[i] > 100.0:
+            grades[i] = 100.0
+
+    homework, quizzes, midterm, final = grades
+
+    print(f"Homework: {homework:2.1f}%")
+    print(f"Quizzes: {quizzes:2.1f}%")
+    print(f"Midterm: {midterm:2.1f}%")
+    print(f"Final Exam: {final:2.1f}%")
+
+    if student_status == "UG":
+        weighted_grade = ((homework * 0.2) + (quizzes * 0.2) + (midterm * 0.3) + (final * 0.3))
+    elif student_status == "G":
+        weighted_grade = ((homework * 0.15) + (quizzes * 0.05) + (midterm * 0.35) + (final * 0.45))
+    elif student_status == "DL":
+        weighted_grade = ((homework * 0.05) + (quizzes * 0.05) + (midterm * 0.4) + (final * 0.5))
+
+    print(f"{student_status} average: {weighted_grade:2.1f}%")
+
+    if weighted_grade >= 90.0:
+        grade_letter = "A"
+    elif weighted_grade >= 80.0:
+        grade_letter = "B"
+    elif weighted_grade >= 70.0:
+        grade_letter = "C"
+    elif weighted_grade >= 60.0:
+        grade_letter = "D"
+    else:
+        grade_letter = "F"
+
+    print(f"Course grade: {grade_letter}")
